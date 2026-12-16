@@ -16,9 +16,11 @@ spec:
     description: 'Name of the Prow job to trigger'
   - name: PROWJOB_ORG
     type: string
+    default: ''
     description: 'Name of the GitHub organization hosting the Prow job to trigger'
   - name: PROWJOB_REPO
     type: string
+    default: ''
     description: 'Name of the GitHub repository hosting the Prow job to trigger'
   - name: IMAGE_IN_CONFIG
     type: string
