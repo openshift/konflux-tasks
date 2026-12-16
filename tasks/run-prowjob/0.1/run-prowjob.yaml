@@ -305,7 +305,7 @@ spec:
       while true; do
         curl -s -X POST -H "Authorization: Bearer $GANGWAY_TOKEN" \
         -H "Content-Type: application/json" -d "$payload" \
-        https://gangway-ci.apps.ci.l2s4.p1.openshiftapps.com/v1/executions >output.json
+        https://gangway-ci.apps.master.ci.devcluster.openshift.com/v1/executions >output.json
         PROWJOB_ID=$(jq -r '.id // empty' output.json)
         if [[ -n "$PROWJOB_ID" ]]; then
           break
@@ -359,7 +359,7 @@ spec:
       PROWJOB_ID=$(cat $PROWJOB_ID_PATH)
       while true; do
         curl -s -H "Authorization: Bearer $GANGWAY_TOKEN" \
-        https://gangway-ci.apps.ci.l2s4.p1.openshiftapps.com/v1/executions/$PROWJOB_ID >output.json
+        https://gangway-ci.apps.master.ci.devcluster.openshift.com/v1/executions/$PROWJOB_ID >output.json
         if ! jq empty output.json 2>/dev/null; then
           sleep 60
           continue
